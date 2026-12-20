@@ -359,9 +359,6 @@ static const std::array<EpisodeDef, 3> episodes{{
 }};
 
 constexpr int levelLoc = 0x8CE0;
-// Some levels have a missing first row (those with levelRows 23)
-// Fill in the first row with block tiles
-const std::string extraRow = "5gggggggggggggggggggggggggggggggggggggg5";
 const std::string emptyRow(40, ' ');
 std::vector<Sprite> STARS{
   // The sprite with the bright star (3) seems to be less common...
@@ -478,18 +475,7 @@ std::unique_ptr<Level> load(const ExeData& exe_data, const LevelId level_id, con
 
   // Read the tile ids of the level
   level->width = 0;
-  if (episode_def.levelRows[l] == 23 && !episode_def.extraRowBelow[l])
-  {
-    // Some levels have a missing first row
-
-    LOG_DEBUG("%s", extraRow.c_str());
-    for (char c : extraRow)
-    {
-      level->tile_ids.push_back(static_cast<int>(c));
-      level->tile_unknown.push_back(false);
-    }
-  }
-  else if (level->is_space())
+  if (level->is_space())
   {
     // Space levels have a garbage first row, and we want to add extra rows
     // above and below
@@ -525,14 +511,31 @@ std::unique_ptr<Level> load(const ExeData& exe_data, const LevelId level_id, con
       level->tile_unknown.push_back(false);
     }
   }
-  if (episode_def.levelRows[l] == 23 && episode_def.extraRowBelow[l])
+  if (episode_def.levelRows[l] == 23)
   {
-    // Some levels have a missing last row - copy from the first row
-    for (int i = 0; i < level->width; i++)
+    if (episode_def.extraRowBelow[l])
     {
-      const auto c = level->tile_ids[i];
-      level->tile_ids.push_back(static_cast<int>(c));
-      level->tile_unknown.push_back(false);
+      // Some levels have a missing last row - copy from the first row
+      for (int i = 0; i < level->width; i++)
+      {
+        const auto c = level->tile_ids[i];
+        level->tile_ids.push_back(static_cast<int>(c));
+        level->tile_unknown.push_back(false);
+      }
+    }
+    else
+    {
+      // Some levels have a missing first row - copy from the last row
+      std::vector<int> first_row;
+      std::vector<bool> first_unknown;
+      for (int i = 0; i < level->width; i++)
+      {
+        const auto c = level->tile_ids[i + 22 * level->width];
+        first_row.push_back(static_cast<int>(c));
+        first_unknown.push_back(false);
+      }
+      level->tile_ids.insert(level->tile_ids.begin(), first_row.begin(), first_row.end());
+      level->tile_unknown.insert(level->tile_unknown.begin(), first_unknown.begin(), first_unknown.end());
     }
   }
   // Insert extra rows below for space levels
@@ -2007,8 +2010,8 @@ TileResults decode_tile(TileMode mode,
           break;
         case -37:
           // Static earth
-		  earth = new Earth(position, false);
-		  results.actor.reset(earth);
+          earth = new Earth(position, false);
+          results.actor.reset(earth);
           break;
         case -38:
           // Pipe (UL)

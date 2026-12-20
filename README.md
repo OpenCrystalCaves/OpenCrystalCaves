@@ -27,7 +27,6 @@ Features that are missing:
 - Episodes 2 & 3
 - Remapping keys
 - Joystick/gamepad/mouse input
-- Somewhat inaccurate sound
 - Alternate UI during intro/finale
 - Crystal/score countdown at trading post
 - Walk animation when exiting level
