@@ -528,10 +528,35 @@ std::unique_ptr<Level> load(const ExeData& exe_data, const LevelId level_id, con
       // Some levels have a missing first row - copy from the last row
       std::vector<int> first_row;
       std::vector<bool> first_unknown;
+      int last = 0;
       for (int i = 0; i < level->width; i++)
       {
         const auto c = level->tile_ids[i + 22 * level->width];
-        first_row.push_back(static_cast<int>(c));
+        // ...but only valid block types
+        switch (c)
+        {
+          case 'k':
+          case 'K':
+          case 'l':
+          case 'L':
+          case 'r':
+          case 't':
+          case 'y':
+          case '2':
+          case '4':
+          case '5':
+          case '6':
+          case 'g':
+          case 'f':
+          case 'h':
+          case 'C':
+            first_row.push_back(static_cast<int>(c));
+            last = static_cast<int>(c);
+            break;
+          default:
+            first_row.push_back(last);
+            break;
+        }
         first_unknown.push_back(false);
       }
       level->tile_ids.insert(level->tile_ids.begin(), first_row.begin(), first_row.end());
