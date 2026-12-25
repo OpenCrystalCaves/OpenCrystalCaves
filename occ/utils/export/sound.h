@@ -6,9 +6,9 @@ enum class SoundType : int
   SOUND_UNKNOWN1,
   SOUND_ENTER_LEVEL,
   SOUND_EXIT_LEVEL,
-  SOUND_DIE,  // TODO: use
+  SOUND_DIE,
   SOUND_ENEMY_DIE,
-  SOUND_ENEMY_HURT,  // TODO: use
+  SOUND_ENEMY_HURT,
   SOUND_CRYSTAL,
   SOUND_PICKUP_GUN,
   SOUND_SECRET_CRYSTAL,
@@ -20,7 +20,7 @@ enum class SoundType : int
   SOUND_LASER_FIRE,
   SOUND_CLEAR_BLOCK,
   SOUND_STOP,
-  SOUND_UNKNOWNI, // Sounds like apogee but higher?
+  SOUND_UNKNOWNI,  // Sounds like apogee but higher?
   SOUND_SWITCH,
   SOUND_LEVER,
   SOUND_BLUE_MUSHROOM,

@@ -1,4 +1,4 @@
-[![C/C++ CI](https://github.com/gurka/OpenCrystalCaves/actions/workflows/cpp.yml/badge.svg)](https://github.com/gurka/OpenCrystalCaves/actions/workflows/cpp.yml)
+[![C/C++ CI](https://github.com/OpenCrystalCaves/OpenCrystalCaves/actions/workflows/cpp.yml/badge.svg)](https://github.com/OpenCrystalCaves/OpenCrystalCaves/actions/workflows/cpp.yml)
 [![#CrystalCaves on Mastodon](https://img.shields.io/badge/-%23CrystalCaves-%23303030?logo=mastodon)](https://mastodon.gamedev.place/tags/CrystalCaves)
 [![Download at itch.io](https://img.shields.io/badge/-Downloads-%23303030?logo=itchdotio)](https://congusbongus.itch.io/opencrystalcaves)
 
@@ -31,8 +31,6 @@ Features that are missing:
 - Crystal/score countdown at trading post
 - Walk animation when exiting level
 - SFX when panels open
-- SFX when entering levels
-- SFX for faucet
 - Messages on first time:
   - switches
   - powerups

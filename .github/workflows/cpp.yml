@@ -123,7 +123,7 @@ jobs:
       if: startsWith(github.ref, 'refs/tags/') && matrix.build_type == 'release' && startsWith(matrix.os, 'ubuntu')
       env:
         # Create a key at https://itch.io/user/settings/api-keys
-        # And add the key as a Repository secret to https://github.com/gurka/OpenCrystalCaves/settings/secrets/actions
+        # And add the key as a Repository secret to https://github.com/OpenCrystalCaves/OpenCrystalCaves/settings/secrets/actions
         BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
       shell: bash
       run: |
