@@ -200,7 +200,7 @@ static const std::array<EpisodeDef, 3> episodes{{
      Sprite::SPRITE_PLATFORM_BLUE,
    },
    Sprite::SPRITE_CRYSTAL_1_R},
-  {{LevelId::LEVEL_1, LevelId::LEVEL_2, LevelId::LEVEL_3, LevelId::LEVEL_4},
+  {{LevelId::LEVEL_1, LevelId::LEVEL_2, LevelId::LEVEL_3, LevelId::LEVEL_4, LevelId::LEVEL_5},
    {
      // Intro 1-2
      Sprite::SPRITE_BLOCK_PEBBLE_NW,
@@ -2105,6 +2105,11 @@ TileResults decode_tile(TileMode mode,
         case -62:
           // Pipe (UT)
           sprite = static_cast<int>(Sprite::SPRITE_GPIPE_UT);
+          flags |= TILE_SOLID;
+          break;
+        case -63:
+          // Pipe (DT)
+          sprite = static_cast<int>(Sprite::SPRITE_GPIPE_DT);
           flags |= TILE_SOLID;
           break;
         case -64:
