@@ -8,16 +8,24 @@ std::vector<geometry::Rectangle> Actor::create_detection_rects(const int dx,
                                                                const int dy,
                                                                const Level& level,
                                                                const bool include_self,
-                                                               const int max_len) const
+                                                               int max_len) const
 {
   // Create rectangles originating from this actor extending toward a cardinal direction,
   // until there is a solid collision.
   std::vector<geometry::Rectangle> rects;
+  // Note about max len: to preserve original behaviour where
+  // detection can't happen off-screen, we limit max len to half
+  // the screen size (320:200 / 16 / 2 = 10:6), growing to full
+  // screen size if the direction is at the opposite edge of the level.
   int count = 0;
   if (dx == 1)
   {
     // right
     int y = position.y();
+    if (max_len == 0)
+    {
+      max_len = 10 + std::max(0, position.x() / 16 + 10 - level.width);
+    }
     for (int remain = size.y(); remain > 0; remain -= 16)
     {
       const int h = std::min(remain, 16);
@@ -44,6 +52,10 @@ std::vector<geometry::Rectangle> Actor::create_detection_rects(const int dx,
   {
     // left
     int y = position.y();
+    if (max_len == 0)
+    {
+      max_len = 10 + std::max(0, 10 - position.x() / 16);
+    }
     for (int remain = size.y(); remain > 0; remain -= 16)
     {
       const int h = std::min(remain, 16);
@@ -70,6 +82,10 @@ std::vector<geometry::Rectangle> Actor::create_detection_rects(const int dx,
   {
     // down
     int x = position.x();
+    if (max_len == 0)
+    {
+      max_len = 6 + std::max(0, position.y() / 16 - (level.height - 6));
+    }
     for (int remain = size.x(); remain > 0; remain -= 16)
     {
       const int w = std::min(remain, 16);
@@ -95,6 +111,10 @@ std::vector<geometry::Rectangle> Actor::create_detection_rects(const int dx,
   {
     // up
     int x = position.x();
+    if (max_len == 0)
+    {
+      max_len = 6 + std::max(0, 6 - position.y() / 16);
+    }
     for (int remain = size.x(); remain > 0; remain -= 16)
     {
       const int w = std::min(remain, 16);
@@ -196,7 +216,7 @@ std::vector<ObjectDef> Chest::get_sprites([[maybe_unused]] const Level& level) c
 
 void BumpPlatform::on_collide(const Player& player, AbstractSoundManager& sound_manager, Level& level)
 {
-    // Only accept collisions from below
+  // Only accept collisions from below
   if (player.jumping && player.position.y() >= position.y() + size.y())
   {
     if (has_crystal_)
