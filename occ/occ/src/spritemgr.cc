@@ -479,7 +479,7 @@ void SpriteManager::render_tile(const int sprite,
         return;
       case static_cast<int>(Sprite::SPRITE_KILROY_2):
         render_sign("kilroy_sign", kilroy_sign_index_, pos - geometry::Position{SPRITE_W, 0}, camera_position);
-        break;
+        return;
       case static_cast<int>(Sprite::SPRITE_WINNERS_2):
         render_sign("winners_sign", winners_sign_index_, pos - geometry::Position{SPRITE_W, 0}, camera_position);
         return;
