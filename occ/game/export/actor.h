@@ -85,7 +85,8 @@ class Actor
                                                           const int dy,
                                                           const Level& level,
                                                           const bool include_self = false,
-                                                          int max_len = 0) const;
+                                                          int max_len = 0,
+                                                          const bool ignore_collision = false) const;
 };
 
 class BasicTile : public Actor
