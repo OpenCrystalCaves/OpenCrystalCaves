@@ -16,27 +16,25 @@ std::vector<geometry::Rectangle> Actor::create_detection_rects(const int dx,
   std::vector<geometry::Rectangle> rects;
   // Note about max len: to preserve original behaviour where
   // detection can't happen off-screen, we limit max len to half
-  // the screen size (320:200 / 16 / 2 = 10:6), growing to full
+  // the screen size (320:200 / 16 / 2 + 1 = 11:7), growing to full
   // screen size if the direction is at the opposite edge of the level.
-  int count = 0;
   if (dx == 1)
   {
     // right
     int y = position.y();
     if (max_len == 0)
     {
-      max_len = 10 + std::max(0, position.x() / 16 + 10 - level.width);
+      max_len = 11 + std::max(0, position.x() / 16 + 11 - level.width);
     }
     for (int remain = size.y(); remain > 0; remain -= 16)
     {
       const int h = std::min(remain, 16);
       geometry::Rectangle r{position.x() + (include_self ? 0 : size.x()), y, 0, h};
       y += h;
-      for (;;)
+      for (int count = 1;; count++)
       {
         auto r_new = r;
         r_new.size += geometry::Size{16, 0};
-        count++;
         // TODO: check camera for inside
         if ((!ignore_collision && level.collides_solid(r_new.position, r_new.size)) ||
             !geometry::is_inside(r_new, geometry::Rectangle(0, 0, level.width * 16, level.height * 16)) ||
@@ -55,19 +53,18 @@ std::vector<geometry::Rectangle> Actor::create_detection_rects(const int dx,
     int y = position.y();
     if (max_len == 0)
     {
-      max_len = 10 + std::max(0, 10 - position.x() / 16);
+      max_len = 11 + std::max(0, 11 - position.x() / 16);
     }
     for (int remain = size.y(); remain > 0; remain -= 16)
     {
       const int h = std::min(remain, 16);
       geometry::Rectangle r{position.x() + (include_self ? size.x() : 0), y, 0, h};
       y += h;
-      for (;;)
+      for (int count = 1;; count++)
       {
         auto r_new = r;
         r_new.position -= geometry::Position{16, 0};
         r_new.size += geometry::Size{16, 0};
-        count++;
         if ((!ignore_collision && level.collides_solid(r_new.position, r_new.size)) ||
             !geometry::is_inside(r_new, geometry::Rectangle(0, 0, level.width * 16, level.height * 16)) ||
             (max_len > 0 && count >= max_len))
@@ -85,18 +82,17 @@ std::vector<geometry::Rectangle> Actor::create_detection_rects(const int dx,
     int x = position.x();
     if (max_len == 0)
     {
-      max_len = 6 + std::max(0, position.y() / 16 - (level.height - 6));
+      max_len = 7 + std::max(0, position.y() / 16 - (level.height - 7));
     }
     for (int remain = size.x(); remain > 0; remain -= 16)
     {
       const int w = std::min(remain, 16);
       geometry::Rectangle r{x, position.y() + (include_self ? 0 : 16), w, 0};
       x += w;
-      for (;;)
+      for (int count = 1;; count++)
       {
         auto r_new = r;
         r_new.size += geometry::Size{0, 16};
-        count++;
         if ((!ignore_collision && level.collides_solid(r_new.position, r_new.size)) ||
             !geometry::is_inside(r_new, geometry::Rectangle(0, 0, level.width * 16, level.height * 16)) ||
             (max_len > 0 && count >= max_len))
@@ -114,19 +110,18 @@ std::vector<geometry::Rectangle> Actor::create_detection_rects(const int dx,
     int x = position.x();
     if (max_len == 0)
     {
-      max_len = 6 + std::max(0, 6 - position.y() / 16);
+      max_len = 7 + std::max(0, 7 - position.y() / 16);
     }
     for (int remain = size.x(); remain > 0; remain -= 16)
     {
       const int w = std::min(remain, 16);
       geometry::Rectangle r{x, position.y() + (include_self ? 16 : 0), w, 0};
       x += w;
-      for (;;)
+      for (int count = 1;; count++)
       {
         auto r_new = r;
         r_new.position -= geometry::Position{0, 16};
         r_new.size += geometry::Size{0, 16};
-        count++;
         if ((!ignore_collision && level.collides_solid(r_new.position, r_new.size)) ||
             !geometry::is_inside(r_new, geometry::Rectangle(0, 0, level.width * 16, level.height * 16)) ||
             (max_len > 0 && count >= max_len))
