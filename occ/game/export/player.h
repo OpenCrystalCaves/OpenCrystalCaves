@@ -50,6 +50,8 @@ struct Player
   unsigned jump_tick = 0u;
 
   bool falling = false;
+  int ground_y = 0;
+  unsigned ungrounded_tick = 0u;
 
   bool shooting = false;
 

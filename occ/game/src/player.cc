@@ -284,11 +284,7 @@ void Player::update(AbstractSoundManager& sound_manager, Level& level)
   collide_y = false;
   const auto destination = position + velocity;
   Actor* collides_actor = nullptr;
-  constexpr auto collides = [](Player& player,
-                               Level& level,
-                               geometry::Position new_player_pos,
-                               const bool falling,
-                               Actor** collides_actor)
+  constexpr auto collides = [](Player& player, Level& level, geometry::Position new_player_pos, const bool falling, Actor** collides_actor)
   {
     if (player.move_type == MoveType::HUMAN &&
         (level.collides_solid(new_player_pos, size, false, collides_actor) ||
@@ -380,7 +376,7 @@ void Player::update(AbstractSoundManager& sound_manager, Level& level)
         }
         else  // velocity.y() > 0
         {
-          // Player landed
+          // Player landing
           jumping = false;
         }
       }
@@ -401,6 +397,16 @@ void Player::update(AbstractSoundManager& sound_manager, Level& level)
   {
     falling = !jumping && (is_reverse ? velocity.y() < 0 : velocity.y() > 0) && !collide_y &&
       !level.collides_solid(position + geometry::Position(0, is_reverse ? 1 : -1), size);
+    const bool grounded = collide_y && (is_reverse ? velocity.y() < 0 : velocity.y() > 0);
+    if (grounded)
+    {
+      ungrounded_tick = 0;
+      ground_y = position.y();
+    }
+    else if (ungrounded_tick < 2)
+    {
+      ungrounded_tick++;
+    }
   }
 }
 

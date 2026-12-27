@@ -297,11 +297,13 @@ void GameImpl::update_player(const PlayerInput& player_input)
   // Check jump
   if (player_.move_type == MoveType::HUMAN)
   {
-    if (player_input.jump && !player_.jumping && !player_.falling)
+    // Slight coyote time
+    if (player_input.jump && !player_.jumping && player_.ungrounded_tick < 2)
     {
       // Player wants to jump
       player_.jumping = true;
       player_.jump_tick = 0u;
+      player_.position = geometry::Position(player_.position.x(), player_.ground_y);
     }
     else if (player_.jumping)
     {
