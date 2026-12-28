@@ -827,6 +827,7 @@ TileResults decode_tile(TileMode mode,
         case '3':
           // [3 = kilroy sign
           sprite = static_cast<int>(Sprite::SPRITE_KILROY_2);
+          flags |= TILE_SOLID_TOP;
           mode = TileMode::NONE;
           break;
         case '4':
@@ -1775,6 +1776,7 @@ TileResults decode_tile(TileMode mode,
             case '3':
               // [3 = kilroy sign
               sprite = static_cast<int>(Sprite::SPRITE_KILROY_1);
+              flags |= TILE_SOLID_TOP;
               mode = TileMode::SIGN;
               break;
             case '4':
