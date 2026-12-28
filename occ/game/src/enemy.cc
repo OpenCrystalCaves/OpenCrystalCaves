@@ -38,10 +38,13 @@ bool Enemy::should_reverse(const Level& level) const
   }
   if (!flying())
   {
-    return (!level.collides_solid(position + geometry::Position(1, 1), geometry::Size(1, size.y())) &&
-            !level.collides_solid_top(position + geometry::Position(1, 1), geometry::Size(1, size.y()))) ||
-      (!level.collides_solid(position + geometry::Position(size.x() - 1, 1), geometry::Size(1, size.y())) &&
-       !level.collides_solid_top(position + geometry::Position(size.x() - 1, 1), geometry::Size(1, size.y())));
+    const auto unsupported = [&level, this](const int dx)
+    {
+      const auto support_position = position + geometry::Position(dx, size.y());
+      const auto support_size = geometry::Size(1, 1);
+      return !level.collides_solid(support_position, support_size) && !level.collides_solid_top(support_position, support_size);
+    };
+    return unsupported(1) || unsupported(size.x() - 1);
   }
   return false;
 }
